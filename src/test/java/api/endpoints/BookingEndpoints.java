@@ -8,19 +8,17 @@ import java.util.ResourceBundle;
 
 import static io.restassured.RestAssured.given;
 
-public class BookingEndpoints
-{
 
-    public static ResourceBundle getURL()
-    {
-       ResourceBundle routes=ResourceBundle.getBundle("routes");
-       return routes;
+public class BookingEndpoints {
+
+    public static ResourceBundle getURL() {
+        ResourceBundle routes = ResourceBundle.getBundle("routes");
+        return routes;
 
     }
 
 
-    public static Response create_booking(BookingPayload payload)
-    {
+    public static Response create_booking(BookingPayload payload) {
         String baseURL = getURL().getString("base_url");
         String createbookingURL = getURL().getString("create_bookingURL");
 
@@ -36,15 +34,14 @@ public class BookingEndpoints
         return response;
     }
 
-    public static Response get_booking(String bookingid)
-    {
+    public static Response get_booking(String bookingid) {
         String baseURL = getURL().getString("base_url");
-      String getbookingURL= getURL().getString("get_bookingURL");
+        String getbookingURL = getURL().getString("get_bookingURL");
 
-      Response response= given()
-              .pathParam("id",bookingid)
-              .baseUri(baseURL)
-              .header("Accept", "application/json")
+        Response response = given()
+                .pathParam("id", bookingid)
+                .baseUri(baseURL)
+                .header("Accept", "application/json")
 
 
                 .when()
@@ -55,37 +52,35 @@ public class BookingEndpoints
 
     }
 
-    public static Response update_booking(String token,String id,BookingPayload payload)
-    {
+    public static Response update_booking(String id, BookingPayload payload) {
+
         String baseURL = getURL().getString("base_url");
+        String updatebookingURL = getURL().getString("update_bookingURL");
 
-        String updatebookingURL=getURL().getString("update_bookingURL");
-
-       Response response=given()
-                .cookie("token",token)
+        return given()
+                .baseUri(baseURL)
+                .auth().preemptive().basic("admin", "password123")
                 .contentType(ContentType.JSON)
-                .accept(ContentType.JSON)
+                .pathParam("id", id)
                 .body(payload)
-
                 .when()
                 .put(updatebookingURL);
-                return response;
     }
 
 
-    public static Response delete_booking(String token,String id)
+    public static Response delete_booking(String token, String id)
     {
-
         String baseURL = getURL().getString("base_url");
-        String deletebookingURL=getURL().getString("delete_bookingURL");
-       Response response=given()
-                .cookie("token",token)
-                .pathParam("id",id)
+        String deletebookingURL = getURL().getString("delete_bookingURL");
 
+        return given()
+                .baseUri(baseURL)
+                .cookie("token", token)
+                .pathParam("id", id)
                 .when()
                 .delete(deletebookingURL);
-        return response;
     }
+
 
 
 

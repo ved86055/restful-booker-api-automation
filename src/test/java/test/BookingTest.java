@@ -19,6 +19,7 @@ public class BookingTest extends BaseClass {
     static int bookingid;
 
 
+    Faker fr;
     BookingPayload payload;
 
 
@@ -26,13 +27,15 @@ public class BookingTest extends BaseClass {
     public void setUpData() {
 
 
+        fr=new Faker();
+
         payload = new BookingPayload();
 
-        payload.setFirstname("ved");
-        payload.setLastname("shinde");
-        payload.setAdditionalneeds("POPCORN & samosa");
+        payload.setFirstname(fr.name().firstName());
+        payload.setLastname(fr.name().lastName());
+        payload.setAdditionalneeds("POPCORN & samosa& coke");
         payload.setDepositpaid(true);
-        payload.setTotalprice(300);
+        payload.setTotalprice(fr.number().numberBetween(234,567));
         BookingDates dates = new BookingDates("2026-03-03", "2026-04-05");
         payload.setBookingdates(dates);
 
@@ -63,6 +66,36 @@ public class BookingTest extends BaseClass {
         Assert.assertEquals(response.statusCode(), 200);
         response.then().header("Content-Type", containsString("application/json"));
 
+    }
+    @Test(priority = 3)
+
+    public void updatebooking() throws InterruptedException {
+        Thread.sleep(3000);
+        Response response =
+                BookingEndpoints.update_booking(String.valueOf(bookingid), payload);
+        response.then().log().all();
+        Assert.assertEquals(response.statusCode(), 200);
+
+    }
+    @Test(priority = 4)
+    public void deletebooking() throws InterruptedException {
+        Thread.sleep(3000);
+        Response response =
+                BookingEndpoints.delete_booking(token,String.valueOf(bookingid));
+        Assert.assertEquals(response.statusCode(), 201);
+
+
+    }
+
+    @Test(dependsOnMethods = "deletebooking")
+    void verifyDeletion()
+    {
+        Response responseafterdeletion =
+                BookingEndpoints.get_booking(String.valueOf(bookingid));
+
+        responseafterdeletion.then()
+                .log().all()
+                .statusCode(404);
     }
 
 

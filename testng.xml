@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="All Test Suite">
+
+    <listeners>
+        <listener class-name="utilities.ExtentReportManager"/>
+    </listeners>
+
+    <test name="Booking Suite" preserve-order="true">
+
+        <classes>
+            <class name="test.BookingTest">
+                <methods>
+                    <include name="testCreatebooking"/>
+                    <include name="getbooking"/>
+                    <include name="updatebooking"/>
+                    <include name="deletebooking"/>
+                    <include name="verifyDeletion"/>
+                </methods>
+            </class>
+        </classes>
+
+    </test>
+
+</suite>
